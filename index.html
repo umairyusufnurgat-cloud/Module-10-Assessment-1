@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weather Fetch App</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1>🌤️ Weather Now</h1>
+            <p>Real-time weather from around the world</p>
+        </header>
+
+        <div class="search-section">
+            <div class="search-box">
+                <input type="text" id="cityInput" placeholder="Enter city name..." />
+                <button id="searchBtn">Search</button>
+            </div>
+        </div>
+
+        <div class="loading" id="loading" style="display: none;">
+            <div class="spinner"></div>
+            <p>Fetching weather data...</p>
+        </div>
+
+        <div class="weather-card" id="weatherCard" style="display: none;">
+            <div class="weather-header">
+                <h2 id="cityName">--</h2>
+                <p id="currentDate">--</p>
+            </div>
+            
+            <div class="weather-main">
+                <div class="temperature">
+                    <span id="temp">--</span>°C
+                </div>
+                <div class="weather-icon">
+                    <span id="weatherEmoji">☀️</span>
+                </div>
+            </div>
+            
+            <div class="weather-description">
+                <p id="description">--</p>
+                <p id="feelsLike">Feels like --°C</p>
+            </div>
+            
+            <div class="weather-details">
+                <div class="detail-item">
+                    <span class="label">💨 Wind</span>
+                    <span id="windSpeed">-- km/h</span>
+                </div>
+                <div class="detail-item">
+                    <span class="label">💧 Humidity</span>
+                    <span id="humidity">--%</span>
+                </div>
+                <div class="detail-item">
+                    <span class="label">👁️ Visibility</span>
+                    <span id="visibility">-- km</span>
+                </div>
+                <div class="detail-item">
+                    <span class="label">🌡️ Pressure</span>
+                    <span id="pressure">-- hPa</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="error-message" id="errorMessage" style="display: none;">
+            <h3>⚠️ Oops!</h3>
+            <p id="errorText">Something went wrong</p>
+            <button onclick="hideError()">Try Again</button>
+        </div>
+
+        <div class="popular-cities">
+            <h3>Popular Cities</h3>
+            <div class="city-buttons">
+                <button class="city-btn" onclick="searchCity('London')">London</button>
+                <button class="city-btn" onclick="searchCity('New York')">New York</button>
+                <button class="city-btn" onclick="searchCity('Tokyo')">Tokyo</button>
+                <button class="city-btn" onclick="searchCity('Paris')">Paris</button>
+                <button class="city-btn" onclick="searchCity('Sydney')">Sydney</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
